@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Peer Tutoring Exchange - Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "Create Profile (Asha Rao)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches Java to beginners\",\n  \"tags\": [\"java\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Create Profile Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate Tutor\",\n  \"email\": \"ASHA@example.test\",\n  \"bio\": \"Should conflict\"\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Create Profile Invalid Input (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"bad-email\"\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "List All Profiles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Get Profile By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Get Missing Profile (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/999"
+          }
+        },
+        {
+          "name": "Replace Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.test\",\n  \"bio\": \"Teaches core Java and OOP to beginners\",\n  \"tags\": [\"java\", \"oop\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Patch Profile (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Teaches Java and data structures\",\n  \"name\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Search Profiles By Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/search?tag=JaVa"
+          }
+        },
+        {
+          "name": "Search Profiles No Matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/profiles/search?tag=rust"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listings",
+      "item": [
+        {
+          "name": "Create Listing (Java collections practice)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java collections practice\",\n  \"description\": \"Beginner exercises on lists and maps\",\n  \"tags\": [\"collections\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "Create Listing Unknown Owner (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Orphan offer\",\n  \"description\": \"Missing owner test\",\n  \"tags\": [\"test\"],\n  \"ownerId\": 999\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "List All Listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "Get Listing By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Replace Listing (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Java collections practice\",\n  \"description\": \"Beginner exercises on lists, sets, and maps\",\n  \"tags\": [\"collections\", \"java\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Patch Listing (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Hands-on exercises on ArrayList and HashMap\"\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Search Listings By Tag (Mixed Case)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/search?tag=COLLECTIONS"
+          }
+        },
+        {
+          "name": "Get Listings By Owner",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/1"
+          }
+        },
+        {
+          "name": "Get Listings By Unknown Owner (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/by-owner/999"
+          }
+        }
+      ]
+    }
+  ]
+}
